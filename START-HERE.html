@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Secure Application Integration - EdVyro project pack</title>
+<style>
+:root{--ink:#20152b;--copy:#4f5869;--accent:#6d28d9;--soft:#f4effc;--line:#e4dcef}
+*{box-sizing:border-box}
+body{margin:0;background:#faf8fd;color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{width:min(860px,calc(100% - 28px));margin:28px auto 56px}
+header{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+header svg{width:46px;height:46px;flex:none}
+header span{font-weight:800;color:#4c1d95;letter-spacing:.01em}
+article{background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(20px,5vw,42px)}
+.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(1.9rem,5.5vw,2.8rem);line-height:1.08;margin:8px 0 12px;text-wrap:balance}
+h2{font-size:1.2rem;margin:34px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+p,li,td{color:var(--copy)}
+strong{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.chips span{padding:6px 11px;border-radius:999px;background:var(--soft);color:#4c1d95;font-weight:700;font-size:.85rem}
+.brief{background:var(--soft);border-radius:16px;padding:4px 20px;border-left:4px solid var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{width:38%;word-break:break-word}
+code{font:600 .86rem ui-monospace,Consolas,monospace;color:#3b0764}
+ol,ul{padding-left:22px} li{margin:6px 0}
+.checklist li::marker{content:"\2610  ";color:var(--accent)}
+.submit{border:2px solid var(--accent);border-radius:16px;padding:6px 20px}
+footer{margin-top:22px;font-size:.85rem;color:#6b7280}
+footer a,article a{color:var(--accent)}
+@media print{body{background:#fff}main{width:100%;margin:0}article{border:0;padding:0}h2{break-after:avoid}}
+</style></head>
+<body><main>
+<header><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="#1364d8"><path d="M2 12c0-4.714 0-7.071 1.464-8.536C4.93 2 7.286 2 12 2s7.071 0 8.535 1.464C22 4.93 22 7.286 22 12s0 7.071-1.465 8.535C19.072 22 16.714 22 12 22s-7.071 0-8.536-1.465C2 19.072 2 16.714 2 12" opacity=".5"/><path d="M13.488 6.446a.75.75 0 0 1 .53.918l-2.588 9.66a.75.75 0 0 1-1.449-.389l2.589-9.659a.75.75 0 0 1 .918-.53M14.97 8.47a.75.75 0 0 1 1.06 0l.209.208c.635.635 1.165 1.165 1.529 1.642c.384.504.654 1.036.654 1.68s-.27 1.176-.654 1.68c-.364.477-.894 1.007-1.53 1.642l-.208.208a.75.75 0 1 1-1.06-1.06l.171-.172c.682-.682 1.139-1.14 1.434-1.528c.283-.37.347-.586.347-.77s-.064-.4-.347-.77c-.295-.387-.752-.846-1.434-1.528l-.171-.172a.75.75 0 0 1 0-1.06m-7 0a.75.75 0 0 1 1.06 1.06l-.171.172c-.682.682-1.138 1.14-1.434 1.528c-.283.37-.346.586-.346.77s.063.4.346.77c.296.387.752.846 1.434 1.528l.172.172a.75.75 0 1 1-1.061 1.06l-.208-.208c-.636-.635-1.166-1.165-1.53-1.642c-.384-.504-.653-1.036-.653-1.68s.27-1.176.653-1.68c.364-.477.894-1.007 1.53-1.642z"/></g></svg>
+<span>EdVyro project pack</span></header>
+<article>
+<div class="eyebrow">Full Stack Development &middot; Task 3</div>
+<h1>Secure Application Integration</h1>
+<p>Connect the internship frontend to the API and add a secure application form with server-side validation and tests.</p>
+<div class="chips"><span>Beginner-friendly</span><span>4–6 hours</span><span>14 files</span><span>Pack 2026.12</span></div>
+<h2>The brief</h2>
+<div class="brief"><p>The board and the API work on their own. Now they must work together, and safely: real people will type names, emails and links into the form.</p><p>Connect the front end to the API with loading, error and retry states, add the application form with the same rules in browser and server, and protect the API with rate limits, security headers and parameterised queries.</p></div>
+<h2>What is in this pack</h2>
+<table><tr><td><code>shared/validate-application.js</code></td><td>One set of form rules for browser and server (TODOs: safe URL check and the validator).</td></tr><tr><td><code>public/validate-application.js</code></td><td>The same file, served to the browser (keep the two identical, or serve the shared one).</td></tr><tr><td><code>public/fetch-json.js</code></td><td>fetchJson with retry and back-off for the browser (TODO).</td></tr><tr><td><code>public/index.html</code></td><td>Page with a live status line, Load more and an accessible application dialog (labels, error slots).</td></tr><tr><td><code>public/board.js</code></td><td>Front end wired to the API: loading and error states, client checks, submit flow (TODOs).</td></tr><tr><td><code>public/styles.css</code></td><td>Error styles to add to your Task 1 CSS.</td></tr><tr><td><code>src/security.js</code></td><td>Rate limiter and security headers to write (or use helmet and express-rate-limit).</td></tr><tr><td><code>src/app-helpers.js</code></td><td>The ok/fail envelope helpers, shared by routers.</td></tr><tr><td><code>src/applications.js</code></td><td>POST /api/internships/:id/applications with the status codes to return (TODOs).</td></tr><tr><td><code>test/security.test.js</code></td><td>9 node:test checks: shared rules, headers, 201/400/404/409/429, SQL injection, clean logs, retry.</td></tr><tr><td><code>INTEGRATION_STEPS.md</code></td><td>How to plug the new files into your Task 2 app.</td></tr><tr><td><code>requests-security.http</code></td><td>Requests for every security case: duplicate, unsafe link, closed, injection, headers.</td></tr><tr><td><code>security_checklist.md</code></td><td>Security checklist the brief asks for.</td></tr><tr><td><code>test_report_template.md</code></td><td>Test report structure: automated results plus nine manual checks.</td></tr></table>
+<h2>Start here: your first hour</h2>
+<ol><li>Read <code>INTEGRATION_STEPS.md</code> and copy the files into your Task 2 project.</li><li>Write <code>shared/validate-application.js</code> first; the first test checks it.</li><li>Add headers and the rate limiter in <code>src/security.js</code>, then the application route.</li><li>Finish <code>public/board.js</code> and test the page in the browser with the network throttled.</li><li>Run <code>npm test</code>, fill <code>test_report_template.md</code> and the security checklist.</li></ol>
+<h2>Passing checklist</h2>
+<p>The reviewer checks each of these. Tick them off before you submit.</p>
+<ul class="checklist"><li>Load and render API data with visible loading and failure states.</li><li>Build an application form validated on both client and server.</li><li>Protect the API with rate limits, secure headers, and parameterized queries.</li><li>Put your work and a short explanation in one public or view-only link.</li></ul>
+<h2>What strong work looks like</h2>
+<ul><li>All Task 2 and Task 3 tests pass.</li><li>Errors appear next to the right field and are announced.</li><li>Retry works after the server comes back.</li><li>Duplicate, closed and rate-limited cases each have a clear message.</li><li>Logs and responses leak nothing personal.</li></ul>
+<h2>Common mistakes</h2>
+<ul><li>Client-only validation.</li><li>Retrying 400 errors in a loop.</li><li>console.log(req.body) left in the code.</li><li>innerHTML with names from the API.</li><li>Rate limit keyed on a proxy IP for everyone.</li></ul>
+<h2>Free tools that work for this task</h2><p>Node.js 22.13+, Express 5, Browser DevTools (Network throttling), helmet and express-rate-limit (optional), VS Code REST Client.</p>
+<h2>What to submit</h2>
+<div class="submit"><p><strong>Deliverable:</strong> Integrated repository, test report, and short security checklist.</p><p>Submit one public or view-only link. Put supporting files in the same repository, folder, or project page so one link is enough.</p>
+<p>Videos go on Google Drive shared as &ldquo;Anyone with the link&rdquo;. YouTube links are not accepted.</p></div>
+<footer><p>Every person, company, product and number in this pack is fictional and made by EdVyro for practice.
+You may use these files in your submission and your portfolio. Online guide for this task:
+<a href="https://edvyro.in/datasets/task-kits/full-stack-development-task-3.html">https://edvyro.in/datasets/task-kits/full-stack-development-task-3.html</a></p><p>Track icon: Solar Icons by 480 Design, CC BY 4.0.</p></footer>
+</article></main></body></html>
